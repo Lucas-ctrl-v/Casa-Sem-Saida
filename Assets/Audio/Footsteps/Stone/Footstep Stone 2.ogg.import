@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://1yvoh3pkyb8t"
+path="res://.godot/imported/Footstep Stone 2.ogg-47f1c1313f9c4a0581888c7ad3e209c0.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Footsteps/Stone/Footstep Stone 2.ogg"
+dest_files=["res://.godot/imported/Footstep Stone 2.ogg-47f1c1313f9c4a0581888c7ad3e209c0.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

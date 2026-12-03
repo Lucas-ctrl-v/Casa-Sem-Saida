@@ -1,0 +1,139 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/menu.gd" id="1"]
+[ext_resource type="Texture2D" path="res://Assets/Menu/corredor.png" id="2"]
+[ext_resource type="AudioStream" path="res://Assets/Audio/Horror/Ambience/low_drone.wav" id="3"]
+
+[sub_resource type="Shader" id="HallShader"]
+code = "shader_type canvas_item;
+void fragment() {
+	vec2 uv = vec2(UV.x * 0.92 - 0.22, UV.y * 0.92 + 0.04);
+	vec3 hall = texture(TEXTURE, clamp(uv, vec2(0.0), vec2(1.0))).rgb;
+	float shade = smoothstep(0.14, 0.70, UV.x);
+	float vignette = 1.0 - 0.38 * smoothstep(0.32, 0.79, distance(UV, vec2(0.66, 0.47)));
+	COLOR = vec4(mix(vec3(0.037,0.033,0.030), pow(hall, vec3(0.79)) * 1.18, shade) * vignette, 1.0);
+}"
+
+[sub_resource type="ShaderMaterial" id="HallMaterial"]
+shader = SubResource("HallShader")
+
+[sub_resource type="SystemFont" id="DisplayType"]
+font_names = PackedStringArray("Baskerville", "Georgia", "Liberation Serif", "serif")
+
+[sub_resource type="StyleBoxFlat" id="ButtonIdle"]
+bg_color = Color(0.17, 0.15, 0.12, 0.42)
+content_margin_left = 12.0
+content_margin_right = 12.0
+content_margin_top = 3.0
+content_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxFlat" id="ButtonActive"]
+bg_color = Color(0.27, 0.22, 0.16, 0.85)
+border_width_left = 2
+border_color = Color(0.83, 0.65, 0.39, 1)
+content_margin_left = 12.0
+content_margin_right = 12.0
+content_margin_top = 3.0
+content_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxFlat" id="ButtonFocus"]
+draw_center = false
+border_width_left = 2
+border_color = Color(0.95, 0.79, 0.52, 1)
+
+[sub_resource type="Theme" id="MenuTheme"]
+default_font_size = 14
+Label/colors/font_color = Color(0.94, 0.91, 0.83, 1)
+Button/colors/font_color = Color(0.89, 0.85, 0.77, 1)
+Button/styles/normal = SubResource("ButtonIdle")
+Button/styles/hover = SubResource("ButtonActive")
+Button/styles/pressed = SubResource("ButtonActive")
+Button/styles/focus = SubResource("ButtonFocus")
+
+[node name="Menu" type="Control"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = SubResource("MenuTheme")
+script = ExtResource("1")
+
+[node name="Corredor" type="TextureRect" parent="."]
+material = SubResource("HallMaterial")
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("2")
+expand_mode = 1
+
+[node name="Content" type="VBoxContainer" parent="."]
+anchor_left = 0.075
+anchor_top = 0.5
+anchor_right = 0.63
+anchor_bottom = 0.5
+grow_vertical = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="Content"]
+theme_override_fonts/font = SubResource("DisplayType")
+theme_override_font_sizes/font_size = 51
+theme_override_constants/line_spacing = -15
+text = "Casa
+Sem Saída"
+
+[node name="Rule" type="ColorRect" parent="Content"]
+custom_minimum_size = Vector2(53, 1)
+size_flags_horizontal = 0
+mouse_filter = 2
+color = Color(0.70, 0.50, 0.28, 1)
+
+[node name="Story" type="Label" parent="Content"]
+visible = false
+text = "Já na rua, você ouve o telefone tocar lá dentro. Desta vez, deixa tocar."
+autowrap_mode = 3
+
+[node name="Credit" type="VBoxContainer" parent="Content"]
+visible = false
+theme_override_constants/separation = 1
+
+[node name="Role" type="Label" parent="Content/Credit"]
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.82, 0.68, 0.50, 1)
+text = "Desenvolvedor do jogo"
+
+[node name="Developer" type="Label" parent="Content/Credit"]
+theme_override_fonts/font = SubResource("DisplayType")
+theme_override_font_sizes/font_size = 22
+text = "Lucas Vinícius Albuquerque Vieira"
+autowrap_mode = 3
+
+[node name="Buttons" type="VBoxContainer" parent="Content"]
+custom_minimum_size = Vector2(154, 0)
+size_flags_horizontal = 0
+theme_override_constants/separation = 4
+
+[node name="Play" type="Button" parent="Content/Buttons"]
+text = "Iniciar jogo"
+alignment = 0
+
+[node name="Credits" type="Button" parent="Content/Buttons"]
+text = "Créditos"
+alignment = 0
+
+[node name="Quit" type="Button" parent="Content/Buttons"]
+text = "Sair"
+alignment = 0
+
+[node name="Back" type="Button" parent="Content/Buttons"]
+visible = false
+text = "Voltar ao menu"
+alignment = 0
+
+[node name="Ambience" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3")
+volume_db = -22.0
+autoplay = true
+
+[connection signal="pressed" from="Content/Buttons/Play" to="." method="_start_game"]
+[connection signal="pressed" from="Content/Buttons/Credits" to="." method="_open_credits"]
+[connection signal="pressed" from="Content/Buttons/Quit" to="." method="_quit_game"]
+[connection signal="pressed" from="Content/Buttons/Back" to="." method="_return_to_menu"]

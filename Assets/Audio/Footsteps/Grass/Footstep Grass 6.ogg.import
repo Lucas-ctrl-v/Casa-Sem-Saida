@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://o6kcd7wcaeab"
+path="res://.godot/imported/Footstep Grass 6.ogg-9aeac27a0e413990c990373b3d67fe38.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Footsteps/Grass/Footstep Grass 6.ogg"
+dest_files=["res://.godot/imported/Footstep Grass 6.ogg-9aeac27a0e413990c990373b3d67fe38.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

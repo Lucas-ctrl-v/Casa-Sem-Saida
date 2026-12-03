@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://c2n5ulu2umsha"
+path="res://.godot/imported/Footstep Gravel 4.ogg-45a3aa6d1bc13985e8c59b7351bf957f.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Footsteps/Gravel/Footstep Gravel 4.ogg"
+dest_files=["res://.godot/imported/Footstep Gravel 4.ogg-45a3aa6d1bc13985e8c59b7351bf957f.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

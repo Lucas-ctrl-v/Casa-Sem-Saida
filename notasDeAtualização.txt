@@ -1,0 +1,3 @@
+Nesse novo protótipo foram trabalhadas as mecânicas de perseguição do bagman assim como bugs de colisão,
+também foram corrigidos dimensionamento e posição dos móveis assim como a adição de novos,
+ajustes na animação do personagem principal, novas faixas sonoras, novos puzzles mais elaborados e mais partes de diários que ajudam a contar a história do jogo.

@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cc55j6seahjes"
+path="res://.godot/imported/Doom Approaches.wav-e49724198e55a8420b6ab3dd8abdb2c7.sample"
+
+[deps]
+
+source_file="res://Assets/Audio/OST/Doom Approaches.wav"
+dest_files=["res://.godot/imported/Doom Approaches.wav-e49724198e55a8420b6ab3dd8abdb2c7.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=2
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
