@@ -90,7 +90,8 @@ O desenvolvimento deste jogo teve como objetivo aprofundar conhecimentos em prog
 **Lucas Vinícius Albuquerque Vieira**
 
 Estudante de Ciência da Computação e desenvolvedor independente de jogos.
-Linkedin:www.linkedin.com/in/lucas-vinicius-albuquerque
+<br>
+Linkedin: www.linkedin.com/in/lucas-vinicius-albuquerque
 
 ## Créditos
 
