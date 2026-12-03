@@ -39,6 +39,31 @@ O comportamento do perseguidor foi estruturado em diferentes estados:
 - Investigação: verifica possíveis sinais do jogador.
 - Perseguição: busca capturar o jogador.
 - Busca: procura pelo jogador após perder sua localização.
+## Screenshots
+
+### Menu principal
+
+<p align="center">
+  <img src="Screenshots/01-menu-principal.png" width="95%">
+</p>
+
+### Exploração e ambientação
+
+| Quarto inicial | Corredor da mansão |
+|:---:|:---:|
+| ![Quarto](Screenshots/02-quarto-inicial.png) | ![Corredor](Screenshots/05-corredor-da-mansao.png) |
+
+### Mecânicas de sobrevivência
+
+| Lanterna | Pé de cabra |
+|:---:|:---:|
+| ![Lanterna](Screenshots/03-lanterna-no-quarto.png) | ![Combate](Screenshots/04-pe-de-cabra-no-porao.png) |
+
+### Mistérios e enigmas
+
+| Capela | Enigma do cofre |
+|:---:|:---:|
+| ![Capela](Screenshots/07-capela.png) | ![Cofre](Screenshots/08-enigma-do-cofre.png) |
 
 ## Tecnologias utilizadas
 
